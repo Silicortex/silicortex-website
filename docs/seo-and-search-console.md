@@ -1,0 +1,105 @@
+# SEO and Google Search Console: what is set up, and what was done
+
+The record of search-engine work on silicortex.de, so it is not redone or undone.
+Read this before touching SEO, redirects, the sitemap or Search Console. Add a dated entry
+to the log at the bottom whenever something changes.
+
+## Current setup (as of 2026-12-07)
+
+### Addresses
+- The main address is **https://www.silicortex.de**. Every page lives under a language:
+  `/en`, `/de`, `/ar` (English is the default).
+- `silicortex.de` (no www) forwards to `www.silicortex.de` with a **308 permanent**
+  redirect. This is set in Vercel → project `silicortex-website` → Settings → Domains,
+  not in the code. It used to be 307 (temporary); do not set it back.
+- `http://` forwards to `https://` (Vercel does this automatically).
+- `/` and any path without a language go through `proxy.ts`, which picks the visitor's
+  language (cookie, then the browser's Accept-Language, then English) and redirects (307).
+
+### In the code
+- **Canonical, hreflang, x-default:** `lib/i18n/metadata.ts` → `localizedMetadata()`.
+  Every page names itself as canonical, lists its en/de/ar versions, and names English
+  as `x-default`. Every page must use this helper in `generateMetadata`. A page
+  without it gets the layout's generic title and no canonical tag, and Google files the
+  language versions as duplicates.
+- **Client-component pages** cannot export metadata. Put the client code in its own file
+  and have a small server `page.tsx` with `generateMetadata` render it. Example:
+  `app/[lang]/(site)/work/sales-dashboard/page.tsx` + `SalesDashboard.tsx`.
+- Page titles and descriptions live in the dictionaries: `lib/dictionaries/{en,de,ar}.ts`
+  → `meta.<page>`.
+- `metadataBase` is `https://www.silicortex.de` (`app/[lang]/layout.tsx`), so relative
+  URLs in metadata become full www URLs.
+- **Sitemap:** `app/sitemap.ts` lists 8 pages × 3 languages = 24 URLs, each with
+  hreflang alternates and x-default. **A new page must be added to `PAGES` there.**
+- **robots.txt:** `app/robots.ts`: everything allowed except `/api/`; points to the sitemap.
+- **Redirects for removed or moved pages:** `next.config.ts` → `redirects()`. These run
+  before `proxy.ts`. Current ones:
+  - `/admin`, `/admin/*` → `https://admin.silicortex.de/` (admin moved to its own repo)
+  - `/experience` → `/work`, and `/en|de|ar/experience` → `/<lang>/work`
+    (the Experience page was removed on 2026-10-21)
+
+  **When a page is removed, add a redirect here** to the closest page, or Google
+  reports a 404.
+
+### Google Search Console
+- Property: **domain property `silicortex.de`**. It covers every subdomain, so
+  `bayt.silicortex.de` pages appear in the same reports.
+- Owner account: kontakt@silicortex.de.
+- Submitted sitemaps (both read without errors, so **do not submit them again**;
+  Google rereads them by itself):
+  - `https://www.silicortex.de/sitemap.xml`: 24 pages
+  - `https://bayt.silicortex.de/sitemap.xml`: 21 pages
+
+## How to read the Search Console reports (what is normal)
+
+| Report row | Meaning | Action |
+|---|---|---|
+| Seite mit Weiterleitung | An address that forwards (e.g. `silicortex.de/`) | None. Always stays, and that is correct |
+| Gefunden – zurzeit nicht indexiert | Google knows the URL but has not visited yet | None technically. Young site; links from other sites speed it up |
+| Gecrawlt – zurzeit nicht indexiert | Visited, not indexed for now (quality/ranking decision) | Request indexing once; improve content if it persists |
+| Duplikat – vom Nutzer nicht als kanonisch festgelegt | Pages look the same and have no canonical | Check that the page uses `localizedMetadata()` |
+| Nicht gefunden (404) | Google knows an address that no longer exists | Add a redirect in `next.config.ts` if it was a real page |
+
+- **Do not request indexing for `https://silicortex.de/`** (no www). It is a redirect,
+  and that is correct. Always inspect the full www URL with the language, e.g.
+  `https://www.silicortex.de/de/services`.
+- **Indexierung beantragen** (request indexing): top search bar "Jede URL in
+  'silicortex.de' prüfen" → paste URL → Enter → "INDEXIERUNG BEANTRAGEN". The limit is
+  about 10 per day. Don't click "Noch einmal beantragen"; it does not speed things up.
+- Right after a request, Search Console may briefly show "URL ist Google nicht bekannt"
+  and "Keine verweisenden Sitemaps". That is a display quirk; ignore it.
+
+## Open to-dos
+
+- [ ] **~2026-12-14:** check Search Console. Requested pages indexed? Both validations
+      (duplicate, 404) passed?
+- [ ] Still to request indexing (≈10/day): `/en`, `/de/work`, `/de/network`, then the
+      remaining `/en` and `/ar` pages.
+- [ ] Links from other sites: LinkedIn company page + personal profile, GitHub,
+      "Website by Silicortex" on client sites (with their OK), German business
+      directories, Google Business Profile if serving locally.
+- [ ] Bing Webmaster Tools: "Import from Google Search Console".
+- [ ] **Bayt (in the Bayt project, not this repo):** add canonical tags to its pages, and
+      `<lastmod>` dates to its sitemap.
+- [ ] Optional for this site: Organization structured data (JSON-LD: name, logo,
+      contact, LinkedIn); check link previews (Open Graph image). `docs/brand/social/og-image-1200x630.png`
+      already exists.
+
+## Log
+
+### 2026-12-07
+Search Console reported "Duplikat – vom Nutzer nicht als kanonisch festgelegt" (2 pages),
+plus a 404 and other indexing messages.
+- **Cause:** no page had a canonical tag, and `/work/sales-dashboard` (a client
+  component) exported no metadata, so en/de/ar shipped the same generic title with no
+  hreflang. Google kept one and filed the other two as duplicates.
+- **Fixed (commit 08e3c8b):** canonical + x-default on every page via
+  `localizedMetadata()`; the sales dashboard got a server `page.tsx` with its own
+  title and description in en/de/ar (`meta.salesDashboard`); x-default added to the sitemap.
+- **Fixed (commit e66bddb):** `/experience` (removed 2026-10-21, reported as 404) now
+  forwards to the projects page.
+- **Vercel:** `silicortex.de` → `www` redirect changed from 307 to **308**.
+- **Search Console:** validation started for every reported issue; indexing requested
+  for `/de`, `/de/services`, `/de/contact`. `/en/work` was already indexed.
+- Checked: all 24 sitemap URLs return 200; menu links are in the server HTML; both
+  sitemaps are submitted and read without errors.
