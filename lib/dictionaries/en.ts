@@ -589,6 +589,10 @@ const en = {
       title: "Privacy Policy",
       description: "How silicortex.de processes personal data: hosting, analytics, contact form, cookies and your rights.",
     },
+    salesDashboard: {
+      title: "Sales Dashboard",
+      description: "An interactive sales analytics demo by Silicortex: KPIs, revenue trends, order breakdowns, product rankings and a chat that answers questions from the data.",
+    },
   },
   notFound: {
     title: "This page does not exist",

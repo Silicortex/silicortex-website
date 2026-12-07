@@ -588,6 +588,10 @@ const de: Dictionary = {
       title: "Datenschutzerklärung",
       description: "Wie silicortex.de personenbezogene Daten verarbeitet: Hosting, Reichweitenmessung, Kontaktformular, Cookies und Ihre Rechte.",
     },
+    salesDashboard: {
+      title: "Sales-Dashboard",
+      description: "Eine interaktive Vertriebsanalyse-Demo von Silicortex: KPIs, Umsatztrends, Auftragsübersichten, Produkt-Rankings und ein Chat, der Fragen aus den Daten beantwortet.",
+    },
   },
   notFound: {
     title: "Diese Seite existiert nicht",
