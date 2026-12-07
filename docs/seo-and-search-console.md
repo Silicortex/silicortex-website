@@ -50,6 +50,12 @@ to the log at the bottom whenever something changes.
   - `https://www.silicortex.de/sitemap.xml`: 24 pages
   - `https://bayt.silicortex.de/sitemap.xml`: 21 pages
 
+### Bing Webmaster Tools
+- Site `silicortex.de` added on 2026-12-07 by importing from Google Search Console
+  (so **do not add it again**). Bing also feeds DuckDuckGo, Ecosia and ChatGPT search.
+- Should list the same two sitemaps as Google (www and bayt).
+- URL Submission (left menu) submits pages directly; Bing's daily limit is higher than Google's.
+
 ## How to read the Search Console reports (what is normal)
 
 | Report row | Meaning | Action |
@@ -78,7 +84,9 @@ to the log at the bottom whenever something changes.
 - [ ] Links from other sites: LinkedIn company page + personal profile, GitHub,
       "Website by Silicortex" on client sites (with their OK), German business
       directories, Google Business Profile if serving locally.
-- [ ] Bing Webmaster Tools: "Import from Google Search Console".
+- [x] Bing Webmaster Tools set up (2026-12-07, imported from Google Search Console).
+- [ ] Bing: confirm both sitemaps are listed under Sitemaps; submit the main pages
+      under URL Submission (see log 2026-12-07).
 - [ ] **Bayt (in the Bayt project, not this repo):** add canonical tags to its pages, and
       `<lastmod>` dates to its sitemap.
 - [ ] Optional for this site: Organization structured data (JSON-LD: name, logo,
@@ -103,3 +111,6 @@ plus a 404 and other indexing messages.
   for `/de`, `/de/services`, `/de/contact`. `/en/work` was already indexed.
 - Checked: all 24 sitemap URLs return 200; menu links are in the server HTML; both
   sitemaps are submitted and read without errors.
+- **Bing Webmaster Tools** set up by importing from Google Search Console. Data takes
+  up to 48 h to appear. Next: check both sitemaps are listed; submit the main en/de
+  pages via URL Submission.
