@@ -55,6 +55,9 @@ to the log at the bottom whenever something changes.
   (so **do not add it again**). Bing also feeds DuckDuckGo, Ecosia and ChatGPT search.
 - Should list the same two sitemaps as Google (www and bayt).
 - URL Submission (left menu) submits pages directly; Bing's daily limit is higher than Google's.
+  **All 24 pages were submitted on 2026-12-07, so don't submit them again** unless a page changes.
+  Pasting several URLs sometimes joins two lines into one invalid row; if that happens,
+  submit the affected URLs one at a time.
 
 ## How to read the Search Console reports (what is normal)
 
@@ -85,8 +88,8 @@ to the log at the bottom whenever something changes.
       "Website by Silicortex" on client sites (with their OK), German business
       directories, Google Business Profile if serving locally.
 - [x] Bing Webmaster Tools set up (2026-12-07, imported from Google Search Console).
-- [ ] Bing: confirm both sitemaps are listed under Sitemaps; submit the main pages
-      under URL Submission (see log 2026-12-07).
+- [x] Bing: all 24 pages submitted under URL Submission (2026-12-07).
+- [ ] Bing: confirm both sitemaps (www and bayt) are listed under Sitemaps.
 - [ ] **Bayt (in the Bayt project, not this repo):** add canonical tags to its pages, and
       `<lastmod>` dates to its sitemap.
 - [ ] Optional for this site: Organization structured data (JSON-LD: name, logo,
@@ -114,3 +117,5 @@ plus a 404 and other indexing messages.
 - **Bing Webmaster Tools** set up by importing from Google Search Console. Data takes
   up to 48 h to appear. Next: check both sitemaps are listed; submit the main en/de
   pages via URL Submission.
+- **Bing URL Submission:** all 24 pages submitted (3 rows were accidentally joined into
+  invalid entries; the affected URLs were resubmitted one by one). Harmless leftovers.
