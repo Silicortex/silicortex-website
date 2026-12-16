@@ -358,13 +358,16 @@ try {
     await check("if the panel's code cannot be loaded the page survives and a second click works", async () => {
       const launcher = page.locator(tid("chat-launcher"))
       const block = (route) => route.abort()
-      await context.route("**/_next/static/chunks/**", block)
+      // Any script under /_next/static: `next start` serves chunks from
+      // /_next/static/chunks/, Vercel from /_next/static/immutable/chunks/.
+      const scripts = /\/_next\/static\/.*\.js(\?|$)/
+      await context.route(scripts, block)
       await launcher.click()
       await page.waitForTimeout(1500)
       assert(await launcher.isVisible(), "the launcher should still be on the page")
       assert((await launcher.getAttribute("aria-expanded")) === "false", "the launcher should be back to closed")
       assert((await page.locator("nav").count()) > 0, "the page itself should still be there")
-      await context.unroute("**/_next/static/chunks/**", block)
+      await context.unroute(scripts, block)
       await launcher.click()
       await page.locator(tid("chat-panel")).waitFor({ state: "visible", timeout: 5000 })
     })
