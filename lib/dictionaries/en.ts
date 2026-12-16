@@ -4,6 +4,18 @@
 // ordered segment list and SalesChatbot.tsx renders each segment by `type`.
 export type ArchSegment = { type: "text" | "code" | "strong"; value: string }
 
+// The chat widget's prepared questions (the `chat` section below). An answer
+// may end in one action: a link to a page of this site, or a jump to the
+// widget's message form. `id` is what the widget keeps in its state, so the
+// conversation survives a language switch; the ids must match across locales.
+export type ChatAction =
+  | { type: "link"; href: "/services" | "/work"; label: string }
+  | { type: "message"; label: string }
+// A union, not `string`: a mistyped id in one locale would otherwise pass the
+// type check and that question would silently vanish after a language switch.
+export type ChatQuestionId = "services" | "examples" | "cost" | "languages" | "location" | "start"
+export type ChatQuestion = { id: ChatQuestionId; question: string; answer: string; action?: ChatAction }
+
 const en = {
   nav: {
     home: "Home",
@@ -550,6 +562,72 @@ const en = {
       success: "Message sent! We'll be in touch shortly.",
       error: "Sorry, the message could not be sent. Please try again or email us directly:",
     },
+  },
+  // The chat widget (components/chat). Every answer is prepared text: there
+  // is no AI behind it, and the wording must not suggest there is. Answers
+  // repeat what the pages already say; the cost answer is the owner's.
+  chat: {
+    open: "Open chat",
+    close: "Close chat",
+    title: "Silicortex chat",
+    status: "Prepared answers · we reply within 24 hours",
+    greeting: "Hi! Pick a question below, or write to us directly.",
+    questionsLabel: "Questions",
+    questions: [
+      {
+        id: "services",
+        question: "What do you build?",
+        answer:
+          "Four things: AI and automation, software and web development, online shops, and brand identity for new companies.",
+        action: { type: "link", href: "/services", label: "See our services" },
+      },
+      {
+        id: "examples",
+        question: "Can I see examples?",
+        answer:
+          "Yes. On the projects page you'll find real client projects, each with screenshots and the technology behind it.",
+        action: { type: "link", href: "/work", label: "See our projects" },
+      },
+      {
+        id: "cost",
+        question: "What does a project cost?",
+        answer:
+          "That depends on what you need, so we don't have a price list. The first conversation is free and without obligation, and before any work starts you get a written offer with a fixed price.",
+        action: { type: "message", label: "Write us a message" },
+      },
+      {
+        id: "languages",
+        question: "Which languages do you work in?",
+        answer: "German, English and Arabic.",
+      },
+      {
+        id: "location",
+        question: "Where are you based?",
+        answer: "In Wiesbaden, Germany. We work with clients on site and remotely.",
+      },
+      {
+        id: "start",
+        question: "How do we get started?",
+        answer:
+          "Send us a short message about what you need. We reply within 24 hours with a clear plan.",
+        action: { type: "message", label: "Write us a message" },
+      },
+    ] as ChatQuestion[],
+    writeMessage: "Write us a message",
+    back: "Back to the questions",
+    typing: "Loading the answer",
+    form: {
+      title: "Write us a message",
+      name: "Your name",
+      email: "Email address",
+      message: "What do you need?",
+      submit: "Send message",
+      success: "Message sent! We'll be in touch shortly.",
+      error: "Sorry, the message could not be sent. Please try again or email us directly:",
+      privacyNote: "We use your details only to answer you.",
+      privacyLink: "Privacy Policy",
+    },
+    contact: { email: "Email", phone: "Phone", linkedin: "LinkedIn" },
   },
   footer: {
     copyright: "© 2026 Silicortex. All rights reserved.",

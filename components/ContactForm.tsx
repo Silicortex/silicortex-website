@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react"
 import { motion } from "framer-motion"
 import { useLang } from "@/components/providers/LangProvider"
 import { siteConfig } from "@/lib/siteConfig"
+import { sendContact } from "@/lib/sendContact"
 import { AnimatedHeading } from "@/components/AnimatedHeading"
 import { clipReveal, scaleUp } from "@/lib/motion"
 
@@ -14,27 +15,25 @@ export function ContactForm() {
   const [sending, setSending] = useState(false)
   const [failed, setFailed] = useState(false)
 
-  // Posts to this site's own /api/contact (see app/api/contact/route.ts), so
-  // the visitor's data never goes from the browser to a third party.
+  // Posts to this site's own /api/contact (see lib/sendContact.ts and
+  // app/api/contact/route.ts), so the visitor's data never goes from the
+  // browser to a third party.
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
-    const body = Object.fromEntries(["name", "company", "email", "message", "website"].map((k) => [k, String(data.get(k) ?? "")]))
+    const field = (k: string) => String(data.get(k) ?? "")
     setSending(true)
     setFailed(false)
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(body),
-      })
-      if (res.ok) setSubmitted(true)
-      else setFailed(true)
-    } catch {
-      setFailed(true)
-    } finally {
-      setSending(false)
-    }
+    const ok = await sendContact({
+      name: field("name"),
+      company: field("company"),
+      email: field("email"),
+      message: field("message"),
+      website: field("website"),
+    })
+    if (ok) setSubmitted(true)
+    else setFailed(true)
+    setSending(false)
   }
 
   return (

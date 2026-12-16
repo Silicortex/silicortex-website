@@ -11,7 +11,8 @@
     "cards:build": "node scripts/build-business-cards.mjs",
     "cards:check": "node scripts/check-business-cards.mjs",
     "logo:build": "node scripts/build-logo.mjs",
-    "brand:build": "node scripts/build-brand-kit.mjs"
+    "brand:build": "node scripts/build-brand-kit.mjs",
+    "chat:check": "node scripts/check-chat-widget.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

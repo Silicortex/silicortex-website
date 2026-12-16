@@ -2,6 +2,7 @@ import { LangProvider } from "@/components/providers/LangProvider"
 import { ThemeProvider } from "@/components/providers/ThemeProvider"
 import { NavbarClient } from "@/components/NavbarClient"
 import { SiteFooter } from "@/components/SiteFooter"
+import { ChatLauncher } from "@/components/chat/ChatLauncher"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/next"
 import { getDictionary, type Lang } from "@/lib/dictionaries"
@@ -30,6 +31,7 @@ export function SiteChrome({
           <NavbarClient />
           {children}
           <SiteFooter />
+          <ChatLauncher />
         </LangProvider>
       </ThemeProvider>
       <SpeedInsights />

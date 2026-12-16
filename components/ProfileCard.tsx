@@ -37,7 +37,7 @@ export function ProfileCard() {
           <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border-2 border-white shadow-[0_4px_20px_-4px_rgba(6,81,237,0.25)] ring-1 ring-blue-500/20 sm:h-32 sm:w-32 dark:border-white/10">
             <Image
               src="/mohamad-portrait.jpg"
-              alt="Mohamad Katramez"
+              alt={siteConfig.founderName}
               fill
               sizes="(max-width: 640px) 112px, 128px"
               className="object-cover object-top"
@@ -48,7 +48,7 @@ export function ProfileCard() {
           {/* Bio */}
           <div className="flex-1 text-center sm:text-start">
             <h3 className="mb-0.5 text-xl font-bold text-slate-900 dark:text-white">
-              <bdi>Mohamad Katramez</bdi>
+              <bdi>{siteConfig.founderName}</bdi>
             </h3>
             <p className="mb-3 text-sm font-semibold text-blue-600 dark:text-blue-400">{profile.title}</p>
             <p className="mb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">

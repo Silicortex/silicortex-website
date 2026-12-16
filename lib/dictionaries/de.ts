@@ -549,6 +549,69 @@ const de: Dictionary = {
       error: "Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt:",
     },
   },
+  chat: {
+    open: "Chat öffnen",
+    close: "Chat schließen",
+    title: "Silicortex-Chat",
+    status: "Vorbereitete Antworten · Rückmeldung innerhalb von 24 Stunden",
+    greeting: "Hallo! Wählen Sie unten eine Frage oder schreiben Sie uns direkt.",
+    questionsLabel: "Fragen",
+    questions: [
+      {
+        id: "services",
+        question: "Was bauen Sie?",
+        answer:
+          "Vier Bereiche: KI und Automatisierung, Software- und Webentwicklung, Onlineshops sowie Markenidentität für neue Unternehmen.",
+        action: { type: "link", href: "/services", label: "Unsere Leistungen ansehen" },
+      },
+      {
+        id: "examples",
+        question: "Kann ich Beispiele sehen?",
+        answer:
+          "Ja. Auf der Projektseite finden Sie echte Kundenprojekte, jeweils mit Screenshots und der Technik dahinter.",
+        action: { type: "link", href: "/work", label: "Unsere Projekte ansehen" },
+      },
+      {
+        id: "cost",
+        question: "Was kostet ein Projekt?",
+        answer:
+          "Das hängt davon ab, was Sie brauchen. Deshalb gibt es keine Preisliste. Das erste Gespräch ist kostenlos und unverbindlich, und bevor die Arbeit beginnt, erhalten Sie ein schriftliches Angebot mit Festpreis.",
+        action: { type: "message", label: "Nachricht schreiben" },
+      },
+      {
+        id: "languages",
+        question: "In welchen Sprachen arbeiten Sie?",
+        answer: "Deutsch, Englisch und Arabisch.",
+      },
+      {
+        id: "location",
+        question: "Wo sitzen Sie?",
+        answer: "In Wiesbaden, Deutschland. Wir arbeiten mit Kunden vor Ort und remote.",
+      },
+      {
+        id: "start",
+        question: "Wie fangen wir an?",
+        answer:
+          "Schreiben Sie uns kurz, was Sie brauchen. Wir antworten innerhalb von 24 Stunden mit einem klaren Plan.",
+        action: { type: "message", label: "Nachricht schreiben" },
+      },
+    ],
+    writeMessage: "Nachricht schreiben",
+    back: "Zurück zu den Fragen",
+    typing: "Antwort wird geladen",
+    form: {
+      title: "Nachricht schreiben",
+      name: "Ihr Name",
+      email: "E-Mail-Adresse",
+      message: "Was brauchen Sie?",
+      submit: "Nachricht senden",
+      success: "Nachricht gesendet! Wir melden uns in Kürze.",
+      error: "Die Nachricht konnte leider nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt:",
+      privacyNote: "Wir verwenden Ihre Angaben nur, um Ihnen zu antworten.",
+      privacyLink: "Datenschutz",
+    },
+    contact: { email: "E-Mail", phone: "Telefon", linkedin: "LinkedIn" },
+  },
   footer: {
     copyright: "© 2026 Silicortex. Alle Rechte vorbehalten.",
     tagline:
