@@ -28,8 +28,9 @@ const organizationJsonLd = {
   logo: "https://www.silicortex.de/brand/silicortex-symbol-1024.png",
   email: siteConfig.contactEmail,
   telephone: siteConfig.contactPhone,
-  // github.com/Silicortex: the company's GitHub organization (confirmed 2026-12-21).
-  sameAs: [siteConfig.socialLinks.github],
+  // The company's own profiles (both confirmed 2026-12-21). The founder's personal
+  // LinkedIn goes under founder, not here.
+  sameAs: [siteConfig.socialLinks.linkedinCompany, siteConfig.socialLinks.github],
   founder: {
     "@type": "Person",
     name: siteConfig.founderName,

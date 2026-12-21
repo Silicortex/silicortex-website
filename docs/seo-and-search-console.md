@@ -106,9 +106,10 @@ to the log at the bottom whenever something changes.
       (Open Graph + X card, image `public/og-image.png`) on every page (2026-12-21).
 - [x] GitHub organization github.com/Silicortex added to the Organization's `sameAs`
       (2026-12-21; it is ours, its website field points to silicortex.de).
+- [x] LinkedIn company page https://www.linkedin.com/company/silicortex created
+      (2026-12-21, under the owner's personal LinkedIn account as admin) and added to `sameAs`.
 - [ ] Still to confirm before adding to `sameAs` in `app/[lang]/(site)/page.tsx`:
-      x.com/silicortex (listed in `siteConfig`, unconfirmed), a LinkedIn company page
-      once it exists.
+      x.com/silicortex (listed in `siteConfig`, unconfirmed).
 
 ## Log
 

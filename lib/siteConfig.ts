@@ -8,6 +8,7 @@ export const siteConfig = {
   socialLinks: {
     github: "https://github.com/Silicortex",
     linkedin: "https://www.linkedin.com/in/mohamad-katramez-a24705215",
+    linkedinCompany: "https://www.linkedin.com/company/silicortex",
     twitter: "https://x.com/silicortex",
   },
   themeColors: {
