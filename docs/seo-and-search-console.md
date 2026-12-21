@@ -147,5 +147,6 @@ plus a 404 and other indexing messages.
   and needs no action.- **Deployed (commit 4938073)**, live tags checked. Indexing requested for `/en` the same day.
   URL inspection (data from the 16.12 crawl) already showed Google's canonical = ours
   for `/en`, and its sitemap status "Vorübergehender Verarbeitungsfehler" (temporary).
+- Duplicate check started 2026-12-21 ("Überprüfung gestartet", 1 pending: `/en`).
 - [ ] **~2027-01-04:** `/en` indexed? Duplicate check passed? Sitemap status for `/en`
   no longer an error?
