@@ -94,9 +94,13 @@ to the log at the bottom whenever something changes.
 - [ ] Still to request indexing (≈10/day; the quota counts `/en` too): `/ar/work`,
       `/ar/contact`, `/ar/network`, `/ar/work/sales-dashboard`, then `/impressum` and
       `/datenschutz` in de/en/ar. Already indexed or requested: see log 2026-12-21.
-- [ ] Links from other sites: LinkedIn company page + personal profile, GitHub,
-      "Website by Silicortex" on client sites (with their OK), German business
-      directories, Google Business Profile if serving locally.
+- [x] LinkedIn (2026-12-21): company page linkedin.com/company/silicortex (logo, banner,
+      de/en texts, specialties, Wiesbaden), owner listed as "Gründer & Inhaber" with the
+      page linked, website in contact info, first post published
+      (https://www.linkedin.com/feed/update/urn:li:activity:7540724185011212289/).
+      GitHub organization links the site too.
+- [ ] Links from other sites, still open: "Website by Silicortex" on client sites (with
+      their OK), German business directories, Google Business Profile if serving locally.
 - [x] Bing Webmaster Tools set up (2026-12-07, imported from Google Search Console).
 - [x] Bing: all 24 pages submitted under URL Submission (2026-12-07).
 - [x] Bing: both sitemaps listed and read without errors (www 24, bayt 21; 2026-12-07).
