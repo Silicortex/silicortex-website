@@ -91,8 +91,9 @@ to the log at the bottom whenever something changes.
 
 - [ ] **~2026-12-14:** check Search Console. Requested pages indexed? Both validations
       (duplicate, 404) passed?
-- [ ] Still to request indexing (≈10/day): `/en`, `/de/work`, `/de/network`, then the
-      remaining `/en` and `/ar` pages.
+- [ ] Still to request indexing (≈10/day; the quota counts `/en` too): `/ar/work`,
+      `/ar/contact`, `/ar/network`, `/ar/work/sales-dashboard`, then `/impressum` and
+      `/datenschutz` in de/en/ar. Already indexed or requested: see log 2026-12-21.
 - [ ] Links from other sites: LinkedIn company page + personal profile, GitHub,
       "Website by Silicortex" on client sites (with their OK), German business
       directories, Google Business Profile if serving locally.
@@ -162,4 +163,9 @@ plus a 404 and other indexing messages.
   be at least 100 characters". Home, contact, work and network descriptions (en/de/ar) are
   now about 120–160 characters, in the wording the pages already use. Legal and 404 pages left short.- **LinkedIn Post Inspector re-run** for `/de`, `/en`, `/ar`: image, title and new
   description shown, no warnings. LinkedIn's copy is refreshed; no need to inspect again
-  unless the image or texts change.
+  unless the image or texts change.- **Indexing requested** (by Claude in the browser): `/de/services`, `/de/work`,
+  `/de/network`, `/de/work/sales-dashboard`, `/en/services`, `/en/contact`,
+  `/en/work/sales-dashboard`, `/ar`, `/ar/services`. `/ar/work` hit "Kontingent
+  überschritten" (10 a day including `/en`). Already indexed before: `/de`, `/de/contact`,
+  `/en/work`, `/en/network`. Search Console is under the Google account at `/u/8/` in the
+  owner's browser; it first opened another account.
