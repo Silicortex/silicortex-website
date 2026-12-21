@@ -160,4 +160,6 @@ plus a 404 and other indexing messages.
   no longer an error?- **Link previews + Organization data** added (see "In the code"). Before, the site had
   no Open Graph tags at all, so shared links showed no picture.- **LinkedIn Post Inspector** (`/de`): image and title shown; warning "description should
   be at least 100 characters". Home, contact, work and network descriptions (en/de/ar) are
-  now about 120–160 characters, in the wording the pages already use. Legal and 404 pages left short.
+  now about 120–160 characters, in the wording the pages already use. Legal and 404 pages left short.- **LinkedIn Post Inspector re-run** for `/de`, `/en`, `/ar`: image, title and new
+  description shown, no warnings. LinkedIn's copy is refreshed; no need to inspect again
+  unless the image or texts change.
