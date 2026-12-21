@@ -19,7 +19,8 @@ to the log at the bottom whenever something changes.
 ### In the code
 - **Canonical, hreflang, x-default:** `lib/i18n/metadata.ts` → `localizedMetadata()`.
   Every page names itself as canonical, lists its en/de/ar versions, and names English
-  as `x-default`. Every page must use this helper in `generateMetadata`. A page
+  as `x-default`, except the home page, whose `x-default` is the bare
+  `https://www.silicortex.de/` (it picks the visitor's language; see log 2026-12-21). Every page must use this helper in `generateMetadata`. A page
   without it gets the layout's generic title and no canonical tag, and Google files the
   language versions as duplicates.
 - **Client-component pages** cannot export metadata. Put the client code in its own file
@@ -64,10 +65,11 @@ to the log at the bottom whenever something changes.
 
 | Report row | Meaning | Action |
 |---|---|---|
-| Seite mit Weiterleitung | An address that forwards (e.g. `silicortex.de/`) | None. Always stays, and that is correct |
+| Seite mit Weiterleitung | An address that forwards (e.g. `silicortex.de/`) | None. Always stays, and that is correct. Its validation shows "Fehlgeschlagen"; that is expected, since a redirect stays a redirect |
 | Gefunden – zurzeit nicht indexiert | Google knows the URL but has not visited yet | None technically. Young site; links from other sites speed it up |
 | Gecrawlt – zurzeit nicht indexiert | Visited, not indexed for now (quality/ranking decision) | Request indexing once; improve content if it persists |
 | Duplikat – vom Nutzer nicht als kanonisch festgelegt | Pages look the same and have no canonical | Check that the page uses `localizedMetadata()` |
+| Duplikat – Google hat eine andere Seite als der Nutzer als kanonische Seite bestimmt | The page names itself as canonical, but Google picked another URL (often another language version) | Inspect the URL: compare "vom Nutzer angegeben" with "von Google ausgewählt". Usually settles after a recrawl if the pages really differ |
 | Nicht gefunden (404) | Google knows an address that no longer exists | Add a redirect in `next.config.ts` if it was a real page |
 
 - **Do not request indexing for `https://silicortex.de/`** (no www). It is a redirect,
@@ -121,3 +123,25 @@ plus a 404 and other indexing messages.
 - **Bing URL Submission:** all 24 pages submitted (3 rows were accidentally joined into
   invalid entries; the affected URLs were resubmitted one by one). Harmless leftovers.
 - **Bing Sitemaps:** both listed, read without errors, 45 URLs found. Bing setup complete.
+
+### 2026-12-21
+- **Validation passed:** "Duplikat – vom Nutzer nicht als kanonisch festgelegt": Google
+  confirmed 2 pages fixed (the 2026-12-07 canonical fix worked).
+- **New report row:** "Duplikat – Google hat eine andere Seite als der Nutzer als
+  kanonische Seite bestimmt" (email for the site and for a sitemap URL). The pages now
+  declare canonicals, and Google disagrees for at least one sitemap URL. Live check: every
+  page has a correct self-canonical + en/de/ar/x-default hreflang. Which URL(s): still to
+  look up in Search Console.- Report state on 2026-12-21: about 5 pages indexed and about 45 not indexed (www and bayt together).
+  Not indexed: Gefunden – zurzeit nicht indexiert 40 (validation running), Seite mit
+  Weiterleitung 3 (validation "Fehlgeschlagen", expected), Duplikat – Google andere
+  kanonische 1 (not started), 404 1 (running); nicht festgelegt 0 and Gecrawlt 0 (both passed).- **The duplicate is `https://www.silicortex.de/en`** (first seen 2026-12-19). Google
+  indexed the bare `https://www.silicortex.de/` instead. That address forwards to `/en` with a
+  temporary 307 (language detection in `proxy.ts`), so Google treated it as the English
+  home page. **Fix:** the home page's `x-default` (page tags + sitemap) is now
+  `https://www.silicortex.de/` instead of `/en`, as Google recommends for auto-redirecting
+  home pages. The language detection is unchanged. After deploy: inspect `/en` in Search
+  Console, request indexing, then start the check with "Fehlerbehebung überprüfen" on that row.
+- **Seite mit Weiterleitung (3):** `https://silicortex.de/` (308 → www), `www.../network`
+  and `www.../work` (no language → proxy adds one). All correct redirects; no site link
+  points to the language-less addresses. The "Fehlgeschlagen" check (12.12.26) is expected
+  and needs no action.

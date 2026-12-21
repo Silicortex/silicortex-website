@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.flatMap((path) => {
     const languages = {
       ...Object.fromEntries(locales.map((l) => [l, `${SITE}/${l}${path}`])),
-      "x-default": `${SITE}/${defaultLocale}${path}`,
+      // Home: the bare address, which picks the language (see lib/i18n/metadata.ts).
+      "x-default": path === "" ? `${SITE}/` : `${SITE}/${defaultLocale}${path}`,
     }
     return locales.map((lang) => ({
       url: `${SITE}/${lang}${path}`,
