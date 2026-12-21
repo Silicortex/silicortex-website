@@ -112,8 +112,8 @@ to the log at the bottom whenever something changes.
       (2026-12-21; it is ours, its website field points to silicortex.de).
 - [x] LinkedIn company page https://www.linkedin.com/company/silicortex created
       (2026-12-21, under the owner's personal LinkedIn account as admin) and added to `sameAs`.
-- [ ] Still to confirm before adding to `sameAs` in `app/[lang]/(site)/page.tsx`:
-      x.com/silicortex (listed in `siteConfig`, unconfirmed).
+- [x] X: there is no Silicortex account (owner, 2026-12-21); the unused x.com link was
+      removed from `siteConfig`. The X card tags stay, they only shape link previews.
 
 ## Log
 
