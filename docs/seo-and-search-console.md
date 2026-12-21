@@ -104,9 +104,11 @@ to the log at the bottom whenever something changes.
       `<lastmod>` dates to its sitemap.
 - [x] Organization structured data (JSON-LD) on the home page, and link previews
       (Open Graph + X card, image `public/og-image.png`) on every page (2026-12-21).
-- [ ] Once they are confirmed as ours: add the GitHub / X / LinkedIn company page to the
-      Organization's `sameAs` in `app/[lang]/(site)/page.tsx`. (`siteConfig` lists
-      github.com/Silicortex and x.com/silicortex, but the site does not link them.)
+- [x] GitHub organization github.com/Silicortex added to the Organization's `sameAs`
+      (2026-12-21; it is ours, its website field points to silicortex.de).
+- [ ] Still to confirm before adding to `sameAs` in `app/[lang]/(site)/page.tsx`:
+      x.com/silicortex (listed in `siteConfig`, unconfirmed), a LinkedIn company page
+      once it exists.
 
 ## Log
 
