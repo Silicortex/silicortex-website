@@ -623,7 +623,7 @@ const de: Dictionary = {
   meta: {
     home: {
       title: "Startseite",
-      description: "Wir bauen die Produkte, die Ihr Geschäft voranbringen",
+      description: "KI und Automatisierung sind die Kernkompetenz von Silicortex, ergänzt durch Full-Stack-Software, E-Commerce und Markenidentität für Ihr Geschäft.",
     },
     services: {
       title: "Leistungen",
@@ -632,7 +632,7 @@ const de: Dictionary = {
     },
     work: {
       title: "Projekte",
-      description: "Zehn Projekte von Silicortex — SaaS, KI, E-Commerce und Websites, mit den Technologien dahinter.",
+      description: "Zehn Projekte von Silicortex — SaaS, KI, E-Commerce und Websites, mit den Technologien dahinter und einer Live-Demo eines Vertriebs-Dashboards.",
     },
     network: {
       title: "Netzwerk",
@@ -641,7 +641,7 @@ const de: Dictionary = {
     },
     contact: {
       title: "Kontakt",
-      description: "Nehmen Sie Kontakt mit Silicortex auf, um Ihr Projekt zu starten.",
+      description: "Erzählen Sie Silicortex von Ihrem Projekt: KI, Automatisierung, Software, E-Commerce oder Marke. Wir antworten innerhalb von 24 Stunden mit einem klaren Plan.",
     },
     impressum: {
       title: "Impressum",

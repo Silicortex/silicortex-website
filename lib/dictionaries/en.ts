@@ -639,7 +639,7 @@ const en = {
   meta: {
     home: {
       title: "Home",
-      description: "We Build the Products That Power Your Business",
+      description: "AI and automation are our specialty, alongside full-stack software, e-commerce and brand identity — Silicortex builds the products that power your business.",
     },
     services: {
       title: "Services",
@@ -648,16 +648,16 @@ const en = {
     },
     work: {
       title: "Projects",
-      description: "Ten projects by Silicortex — SaaS, AI, e-commerce and websites, with the technologies behind each.",
+      description: "Ten projects by Silicortex — SaaS, AI, e-commerce and websites, with the technologies behind each, plus a live sales dashboard demo.",
     },
     network: {
       title: "Network",
       description:
-        "Join the Silicortex freelance network. Work remotely on high-value AI and automation projects.",
+        "Join the Silicortex freelance network. Work remotely, on your own schedule, on high-value AI, automation, design and development projects.",
     },
     contact: {
       title: "Contact",
-      description: "Get in touch with Silicortex to start your project.",
+      description: "Tell Silicortex about your project — AI and automation, software, e-commerce or brand identity. We respond within 24 hours with a clear plan.",
     },
     impressum: {
       title: "Legal Notice",
