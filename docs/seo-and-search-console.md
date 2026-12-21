@@ -33,6 +33,12 @@ to the log at the bottom whenever something changes.
 - **Sitemap:** `app/sitemap.ts` lists 8 pages × 3 languages = 24 URLs, each with
   hreflang alternates and x-default. **A new page must be added to `PAGES` there.**
 - **robots.txt:** `app/robots.ts`: everything allowed except `/api/`; points to the sitemap.
+- **Link previews:** `localizedMetadata()` also sets Open Graph and the X card (title,
+  description, URL, locale, image `public/og-image.png`, a copy of
+  `docs/brand/social/og-image-1200x630.png`). Next's `opengraph-image` file under
+  `app/[lang]/` did not work (route `/-/opengraph-image.png`, no tag), so don't use it.
+- **Structured data:** Organization JSON-LD (name, logo, email, phone, founder with
+  LinkedIn) on the home page, `app/[lang]/(site)/page.tsx`.
 - **Redirects for removed or moved pages:** `next.config.ts` → `redirects()`. These run
   before `proxy.ts`. Current ones:
   - `/admin`, `/admin/*` → `https://admin.silicortex.de/` (admin moved to its own repo)
@@ -95,9 +101,11 @@ to the log at the bottom whenever something changes.
 - [x] Bing: both sitemaps listed and read without errors (www 24, bayt 21; 2026-12-07).
 - [ ] **Bayt (in the Bayt project, not this repo):** add canonical tags to its pages, and
       `<lastmod>` dates to its sitemap.
-- [ ] Optional for this site: Organization structured data (JSON-LD: name, logo,
-      contact, LinkedIn); check link previews (Open Graph image). `docs/brand/social/og-image-1200x630.png`
-      already exists.
+- [x] Organization structured data (JSON-LD) on the home page, and link previews
+      (Open Graph + X card, image `public/og-image.png`) on every page (2026-12-21).
+- [ ] Once they are confirmed as ours: add the GitHub / X / LinkedIn company page to the
+      Organization's `sameAs` in `app/[lang]/(site)/page.tsx`. (`siteConfig` lists
+      github.com/Silicortex and x.com/silicortex, but the site does not link them.)
 
 ## Log
 
@@ -149,4 +157,5 @@ plus a 404 and other indexing messages.
   for `/en`, and its sitemap status "Vorübergehender Verarbeitungsfehler" (temporary).
 - Duplicate check started 2026-12-21 ("Überprüfung gestartet", 1 pending: `/en`).
 - [ ] **~2027-01-04:** `/en` indexed? Duplicate check passed? Sitemap status for `/en`
-  no longer an error?
+  no longer an error?- **Link previews + Organization data** added (see "In the code"). Before, the site had
+  no Open Graph tags at all, so shared links showed no picture.
