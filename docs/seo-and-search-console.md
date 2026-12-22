@@ -55,7 +55,7 @@ to the log at the bottom whenever something changes.
 - Submitted sitemaps (both read without errors, so **do not submit them again**;
   Google rereads them by itself):
   - `https://www.silicortex.de/sitemap.xml`: 24 pages
-  - `https://bayt.silicortex.de/sitemap.xml`: 21 pages
+  - `https://bayt.silicortex.de/sitemap.xml`: 25 pages (21 before 1.0.0)
 
 ### Bing Webmaster Tools
 - Site `silicortex.de` added on 2026-12-07 by importing from Google Search Console
@@ -104,9 +104,8 @@ to the log at the bottom whenever something changes.
 - [x] Bing Webmaster Tools set up (2026-12-07, imported from Google Search Console).
 - [x] Bing: all 24 pages submitted under URL Submission (2026-12-07).
 - [x] Bing: both sitemaps listed and read without errors (www 24, bayt 21; 2026-12-07).
-- [ ] **Bayt:** canonical tags, hreflang per page and a sitemap without forwarded addresses are
-      built and pushed in bayt-launcher (2026-12-22) but NOT live: the upload also publishes
-      new pictures, which need the owner's word. `<lastmod>` is not done (optional).
+- [x] **Bayt:** canonical tags, hreflang per page and a sitemap without forwarded addresses:
+      live since 2026-12-22 (bayt-launcher `tools/website/build.py`). `<lastmod>` not done (optional).
 - [x] Organization structured data (JSON-LD) on the home page, and link previews
       (Open Graph + X card, image `public/og-image.png`) on every page (2026-12-21).
 - [x] GitHub organization github.com/Silicortex added to the Organization's `sameAs`
@@ -182,5 +181,6 @@ plus a 404 and other indexing messages.
 - All 24 pages checked live: 200, correct canonical, preview image. No new Search Console email.
 - **Bayt:** 21 of its 25 sitemap addresses were 308 redirects (".html") and every inner page's
   hreflang named the start pages. Probably part of why so many addresses are "Gefunden – zurzeit
-  nicht indexiert" (not proven). Fixed in code, upload pending. After it: check Bayt's sitemap in
-  Search Console; Google rereads it by itself.
+  nicht indexiert" (not proven). Fixed and uploaded the same day; all 25 addresses
+  checked live. The sitemap now lists 25 addresses (Search Console may still show the old count);
+  Google rereads it by itself, don't resubmit.
