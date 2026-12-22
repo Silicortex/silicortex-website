@@ -26,6 +26,8 @@ const de: Dictionary = {
     cta1: "Unsere Leistungen entdecken",
     cta2: "Kontakt",
     scrollHint: "Zum Erkunden scrollen",
+    // Captions of the three sets of the 3D scene (components/hero/scene.ts), in their order there.
+    scenes: ["Echte Projekte", "Websites & Software", "Robotik & KI"],
   },
   services: {
     title: "Was wir bauen",

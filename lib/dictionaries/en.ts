@@ -42,6 +42,8 @@ const en = {
     cta1: "Explore Our Services",
     cta2: "Contact Us",
     scrollHint: "Scroll to explore",
+    // Captions of the three sets of the 3D scene (components/hero/scene.ts), in their order there.
+    scenes: ["Real projects", "Websites & software", "Robotics & AI"],
   },
   services: {
     title: "What We Build",

@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useLang } from "@/components/providers/LangProvider"
+import { HeroScene } from "@/components/hero/HeroScene"
 import type { Lang } from "@/lib/dictionaries/locales"
 
 // Everything that moves in the hero is a CSS animation (see "Homepage hero" in
@@ -94,8 +95,10 @@ export function Hero() {
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 pt-16 dark:bg-slate-950">
       <HeroBackground />
 
-      <div className="relative mx-auto max-w-5xl px-6 py-24 text-center sm:px-8">
-        <div className="flex flex-col items-center gap-8">
+      {/* Text on the start side, the 3D scene on the end side (the grid mirrors
+          itself for Arabic). Below lg the scene sits under the buttons. */}
+      <div className="relative mx-auto grid w-full max-w-7xl items-center gap-4 px-6 pb-10 pt-10 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:py-10">
+        <div className="flex flex-col items-center gap-6 text-center sm:gap-8 lg:items-start lg:text-start">
           <div className="hero-item" style={{ animationDelay: "0s" }}>
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-sm font-medium text-blue-500 dark:text-blue-400">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-500 dark:bg-blue-400" />
@@ -107,8 +110,8 @@ export function Hero() {
             text={h.title}
             lang={lang}
             delay={STAGGER}
-            className="text-balance font-bold tracking-tight text-slate-900 dark:text-white"
-            style={{ fontSize: "clamp(2.25rem, 5vw + 1rem, 4.5rem)", lineHeight: lang === "ar" ? 1.3 : 1.1 }}
+            className="hero-title text-balance font-bold tracking-tight text-slate-900 dark:text-white"
+            style={{ lineHeight: lang === "ar" ? 1.3 : 1.1 }}
           />
 
           <div className="hero-item" style={{ animationDelay: `${afterHeadline}s` }}>
@@ -120,7 +123,7 @@ export function Hero() {
             </p>
           </div>
 
-          <div className="hero-item flex flex-wrap justify-center gap-4" style={{ animationDelay: `${afterHeadline + STAGGER}s` }}>
+          <div className="hero-item flex flex-wrap justify-center gap-4 lg:justify-start" style={{ animationDelay: `${afterHeadline + STAGGER}s` }}>
             <Link
               href={localeHref("/services")}
               className="glow-border flex min-h-[48px] items-center rounded-full bg-blue-600 px-8 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
@@ -134,12 +137,16 @@ export function Hero() {
               {h.cta2}
             </Link>
           </div>
-
-          <div className="hero-item mt-8 flex flex-col items-center gap-2 text-xs text-slate-500 dark:text-slate-400" style={{ animationDelay: `${afterHeadline + STAGGER * 2}s` }}>
-            <span>{h.scrollHint}</span>
-            <div className="hero-scroll-line h-4 w-px bg-gradient-to-b from-slate-400 to-transparent dark:from-slate-500" />
-          </div>
         </div>
+
+        {/* From lg up the scene takes the height the window has left under the
+            navbar, so the whole of it — chip included — is visible without scrolling. */}
+        <HeroScene className="h-[420px] sm:h-[520px] lg:-me-10 lg:h-[clamp(440px,calc(100svh-11rem),760px)]" />
+      </div>
+
+      <div className="hero-item absolute inset-x-0 bottom-6 hidden flex-col items-center gap-2 text-xs text-slate-500 dark:text-slate-400 lg:flex" style={{ animationDelay: `${afterHeadline + STAGGER * 2}s` }}>
+        <span>{h.scrollHint}</span>
+        <div className="hero-scroll-line h-4 w-px bg-gradient-to-b from-slate-400 to-transparent dark:from-slate-500" />
       </div>
     </section>
   )

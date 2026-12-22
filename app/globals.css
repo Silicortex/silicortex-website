@@ -156,6 +156,12 @@ body {
   to { clip-path: inset(0 0 0 0); }
 }
 .hero-word { display: inline-block; }
+/* The headline is centred and large on its own; from lg up it shares the row
+   with the 3D scene, so it gets a smaller ceiling to keep its two lines. */
+.hero-title { font-size: clamp(2.25rem, 5vw + 1rem, 4.5rem); }
+@media (min-width: 1024px) {
+  .hero-title { font-size: clamp(2.5rem, 2.4vw + 1rem, 2.9rem); }
+}
 
 /* Motion is opt-in: users who ask for reduced motion get the static page. */
 @media (prefers-reduced-motion: no-preference) {

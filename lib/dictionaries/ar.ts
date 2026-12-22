@@ -26,6 +26,8 @@ const ar: Dictionary = {
     cta1: "استعرض خدماتنا",
     cta2: "تواصل معنا",
     scrollHint: "مرّر للاستكشاف",
+    // Captions of the three sets of the 3D scene (components/hero/scene.ts), in their order there.
+    scenes: ["مشاريع حقيقية", "مواقع وبرمجيات", "الروبوتات والذكاء الاصطناعي"],
   },
   services: {
     title: "ما الذي نبنيه",
