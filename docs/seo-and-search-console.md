@@ -91,9 +91,8 @@ to the log at the bottom whenever something changes.
 
 - [ ] **~2026-12-14:** check Search Console. Requested pages indexed? Both validations
       (duplicate, 404) passed?
-- [ ] Still to request indexing (≈10/day; the quota counts `/en` too): `/ar/work`,
-      `/ar/contact`, `/ar/network`, `/ar/work/sales-dashboard`, then `/impressum` and
-      `/datenschutz` in de/en/ar. Already indexed or requested: see log 2026-12-21.
+- [x] Indexing requested for all pages not yet in Google (2026-12-21 and 22); all 24 are covered.
+      Don't request again before the check on 2027-01-04.
 - [x] LinkedIn (2026-12-21): company page linkedin.com/company/silicortex (logo, banner,
       de/en texts, specialties, Wiesbaden), owner listed as "Gründer & Inhaber" with the
       page linked, website in contact info, first post published
@@ -184,3 +183,8 @@ plus a 404 and other indexing messages.
   nicht indexiert" (not proven). Fixed and uploaded the same day; all 25 addresses
   checked live. The sitemap now lists 25 addresses (Search Console may still show the old count);
   Google rereads it by itself, don't resubmit.
+- **Indexing requested** (Claude in the browser, all confirmed, no quota message): `/ar/work`,
+  `/ar/contact`, `/ar/network`, `/ar/work/sales-dashboard`, `/impressum` and `/datenschutz` in
+  de/en/ar. Six of them were "URL ist Google nicht bekannt" with no sitemap shown (`/ar/contact`,
+  `/ar/network`, `/ar/work/sales-dashboard`, `/en/impressum`, `/en/datenschutz`, `/ar/datenschutz`);
+  the live sitemap does list all six (checked the same day).
