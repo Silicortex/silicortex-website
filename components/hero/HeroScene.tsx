@@ -1,25 +1,30 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import { useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { useLang } from "@/components/providers/LangProvider"
+import { isRtl } from "@/lib/dictionaries/locales"
 import type { HeroSceneHandle } from "./scene"
 
 // The holder for the hero's 3D scene (components/hero/scene.ts).
 //
-// It renders an empty box on the server and in the first client render. Nothing
-// is fetched until the page has finished loading and the browser is idle, so the
-// hero text (the LCP element) never waits for it. Then one of two things appears:
+// The server sends a small loading mark in its place. Nothing of the scene is
+// fetched until the page has finished loading and the browser is idle, so the
+// hero text (the LCP element) never waits for it. Then one of two things fades
+// in over the mark:
 //
-// - "live": the real 3D scene, a carousel of three sets with dots under it to
-//   switch between them. three.js is downloaded only in this case.
-// - "image": a picture of the first set (public/hero/scene-*.webp, made by
-//   scripts/build-hero-still.mjs), without the dots. For visitors who asked for
-//   reduced motion, for machines without a graphics chip — there the browser
-//   draws WebGL on the processor, and even one frame blocked a throttled phone
-//   profile for ~2 s (Lighthouse 97 → 72) — and whenever the live scene fails
-//   or loses its context.
+// - "live": the real 3D scene, a carousel of three sets that moves on by
+//   itself. three.js is downloaded only in this case.
+// - "image": pictures of the three sets (public/hero/scene-<set>-<theme>.webp,
+//   made by scripts/build-hero-still.mjs), one at a time and only the one
+//   asked for. For visitors who asked for reduced motion, for machines without
+//   a graphics chip — there the browser draws WebGL on the processor, and even
+//   one frame blocked a throttled phone profile for ~2 s (Lighthouse 97 → 72) —
+//   and whenever the live scene fails or loses its context.
+//
+// Both can be switched the same three ways: the arrows and dots under the
+// scene, and a sideways swipe (finger or mouse) on the scene itself.
 //
 // It is decoration: what it shows is all linked from the page itself.
 
@@ -57,6 +62,39 @@ export function HeroScene({ className = "" }: { className?: string }) {
   const { resolvedTheme } = useTheme()
   const { dict, lang } = useLang()
   const router = useRouter()
+  const rtl = isRtl(lang)
+  const labels = dict.hero.scenes
+
+  /** Show set `index`; one past either end wraps round to the other. */
+  const go = (index: number) => {
+    const next = ((index % labels.length) + labels.length) % labels.length
+    // The live scene reports back through onSet once it has accepted the change.
+    if (handle.current) handle.current.show(next)
+    else setActiveSet(next)
+  }
+
+  // A sideways swipe on the scene, with a finger or the mouse, moves to the
+  // next or previous set. Up-and-down movement is left to the page: with
+  // `touch-action: pan-y` the browser scrolls and cancels the pointer.
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null)
+  const swiped = useRef(false)
+  const onPointerDown = (e: ReactPointerEvent) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return
+    swiped.current = false
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
+  }
+  const onPointerEnd = (e: ReactPointerEvent) => {
+    const from = drag.current
+    if (!from || from.id !== e.pointerId) return
+    drag.current = null
+    const dx = e.clientX - from.x
+    const dy = e.clientY - from.y
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
+    swiped.current = true
+    // Pulling the scene towards the start of the line brings the next one in.
+    const forward = rtl ? dx > 0 : dx < 0
+    go(activeSet + (forward ? 1 : -1))
+  }
 
   useEffect(() => {
     const el = holder.current
@@ -140,57 +178,138 @@ export function HeroScene({ className = "" }: { className?: string }) {
       draw()
       setImageReady(true)
     }
-    img.src = resolvedTheme === "dark" ? "/hero/scene-dark.webp" : "/hero/scene-light.webp"
+    // A picture that fails to load must not leave the loading mark turning for ever.
+    img.onerror = () => {
+      if (!cancelled) setImageReady(true)
+    }
+    img.src = `/hero/scene-${activeSet}-${resolvedTheme === "dark" ? "dark" : "light"}.webp`
     const resizeObserver = new ResizeObserver(draw)
     resizeObserver.observe(canvas)
     return () => {
       cancelled = true
       img.onload = null
+      img.onerror = null
       resizeObserver.disconnect()
     }
-  }, [mode, resolvedTheme])
+  }, [mode, resolvedTheme, activeSet])
 
   const shown = mode === "live" || (mode === "image" && imageReady)
-  const labels = dict.hero.scenes
+  // The loading mark leaves the page once it has faded out.
+  const [loaderGone, setLoaderGone] = useState(false)
+
+  const arrow = (step: -1 | 1) => (
+    <button
+      type="button"
+      aria-label={step < 0 ? dict.hero.scenePrev : dict.hero.sceneNext}
+      onClick={() => go(activeSet + step)}
+      className="group flex h-11 w-11 shrink-0 items-center justify-center"
+    >
+      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/80 bg-white/70 text-slate-600 transition-colors group-hover:border-blue-500 group-hover:text-blue-600 group-active:bg-blue-50 dark:border-slate-600/80 dark:bg-slate-900/60 dark:text-slate-300 dark:group-hover:border-blue-400 dark:group-hover:text-blue-300 dark:group-active:bg-slate-800">
+        <svg viewBox="0 0 24 24" className="h-4 w-4 rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d={step < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
+        </svg>
+      </span>
+    </button>
+  )
 
   return (
     <div className={`flex flex-col ${className}`}>
       <div
-        ref={holder}
-        data-hero-scene={mode}
-        aria-hidden="true"
-        className={`min-h-0 flex-1 transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`}
-        style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
+        className="relative min-h-0 flex-1 select-none"
+        // Inline, like the glow below: each new utility class makes the one
+        // stylesheet that blocks the first paint bigger, and just past its
+        // current size the build splits it in two (first paint 1.5 s → 1.8 s).
+        style={{ touchAction: "pan-y" }}
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerEnd}
+        onPointerLeave={onPointerEnd}
+        onPointerCancel={() => (drag.current = null)}
+        // A drag that ends on the scene is followed by a click; it must not
+        // open the page the scene links to.
+        onClickCapture={(e) => {
+          if (!swiped.current) return
+          swiped.current = false
+          e.stopPropagation()
+          e.preventDefault()
+        }}
       >
-        {mode === "image" && <canvas ref={still} className="block h-full w-full" />}
+        {/* While the scene is on its way: a ring turning round the outline of the
+            Silicortex symbol. Drawn in CSS and inline SVG, so it costs no request
+            and is there with the first paint. */}
+        {!loaderGone && (
+          <div
+            aria-hidden="true"
+            data-hero-loader
+            onTransitionEnd={() => shown && setLoaderGone(true)}
+            className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${shown ? "opacity-0" : "opacity-100"}`}
+          >
+            <div className="relative h-28 w-28">
+              <span
+                className="absolute -inset-16 rounded-full motion-safe:animate-pulse"
+                style={{ background: "radial-gradient(closest-side, rgba(59,130,246,0.28), rgba(59,130,246,0))" }}
+              />
+              <span className="absolute inset-0 rounded-full border-2 border-slate-300/70 dark:border-slate-700/80" />
+              <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-600 motion-safe:animate-spin dark:border-t-blue-400" />
+              <svg viewBox="-132 -132 264 264" className="absolute inset-7 motion-safe:animate-pulse" fill="none">
+                <defs>
+                  <linearGradient id="hero-loader-fill" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#00D5E8" />
+                    <stop offset="0.5" stopColor="#174BFF" />
+                    <stop offset="1" stopColor="#0E2BC9" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M-12.12 -123.02 Q0 -130.02 12.12 -123.02 L100.48 -72.01 Q112.6 -65.01 112.6 -51.01 L112.6 51.01 Q112.6 65.01 100.48 72.01 L12.12 123.02 Q0 130.02 -12.12 123.02 L-100.48 72.01 Q-112.6 65.01 -112.6 51.01 L-112.6 -51.01 Q-112.6 -65.01 -100.48 -72.01 Z"
+                  fill="url(#hero-loader-fill)"
+                  fillOpacity="0.85"
+                />
+              </svg>
+            </div>
+          </div>
+        )}
+
+        <div
+          ref={holder}
+          data-hero-scene={mode}
+          aria-hidden="true"
+          className={`h-full transition-opacity duration-1000 ${shown ? "opacity-100" : "opacity-0"}`}
+          style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
+        >
+          {mode === "image" && <canvas ref={still} className="block h-full w-full" />}
+        </div>
       </div>
 
-      {/* The carousel's dots. The row keeps its height in every mode so nothing
-          jumps when the scene arrives. */}
-      <div className="flex h-14 flex-col items-center justify-center gap-1">
-        {mode === "live" && (
+      {/* The carousel's controls: previous, one dot per set, next, and the name of
+          the set shown. The row keeps its height in every mode so nothing jumps
+          when the scene arrives. */}
+      <div data-hero-controls className="flex h-14 items-center justify-center gap-1">
+        {mode !== "none" && (
           <>
-            <div className="flex items-center">
-              {labels.map((label, i) => (
-                <button
-                  key={label}
-                  type="button"
-                  aria-label={label}
-                  aria-pressed={i === activeSet}
-                  onClick={() => handle.current?.show(i)}
-                  className="group flex h-7 items-center px-1.5"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      i === activeSet
-                        ? "w-7 bg-blue-600 dark:bg-blue-400"
-                        : "w-1.5 bg-slate-400/60 group-hover:bg-slate-500 dark:bg-slate-500/70 dark:group-hover:bg-slate-300"
-                    }`}
-                  />
-                </button>
-              ))}
+            {arrow(-1)}
+            <div className="flex w-44 flex-col items-center">
+              <div className="flex items-center">
+                {labels.map((label, i) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-label={label}
+                    aria-pressed={i === activeSet}
+                    onClick={() => go(i)}
+                    className="group flex h-7 items-center px-2"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        i === activeSet
+                          ? "w-7 bg-blue-600 dark:bg-blue-400"
+                          : "w-2 bg-slate-400/70 group-hover:bg-slate-500 dark:bg-slate-500/80 dark:group-hover:bg-slate-300"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{labels[activeSet]}</span>
             </div>
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{labels[activeSet]}</span>
+            {arrow(1)}
           </>
         )}
       </div>

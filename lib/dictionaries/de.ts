@@ -28,6 +28,9 @@ const de: Dictionary = {
     scrollHint: "Zum Erkunden scrollen",
     // Captions of the three sets of the 3D scene (components/hero/scene.ts), in their order there.
     scenes: ["Echte Projekte", "Websites & Software", "Robotik & KI"],
+    // Labels of the arrows that switch between them.
+    scenePrev: "Vorherige Szene",
+    sceneNext: "Nächste Szene",
   },
   services: {
     title: "Was wir bauen",

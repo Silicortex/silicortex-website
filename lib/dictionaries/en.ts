@@ -44,6 +44,9 @@ const en = {
     scrollHint: "Scroll to explore",
     // Captions of the three sets of the 3D scene (components/hero/scene.ts), in their order there.
     scenes: ["Real projects", "Websites & software", "Robotics & AI"],
+    // Labels of the arrows that switch between them.
+    scenePrev: "Previous scene",
+    sceneNext: "Next scene",
   },
   services: {
     title: "What We Build",
