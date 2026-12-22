@@ -20,9 +20,25 @@ const de: Dictionary = {
   },
   hero: {
     badge: "Full-Service-Digitalagentur",
-    title: "Wir bauen die Produkte,\ndie Ihr Geschäft voranbringen",
-    subtitle:
-      "KI-gestützte Automatisierung ist unsere Kernkompetenz — ergänzt durch Full-Stack-Software, E-Commerce und Markenidentität, damit Ihr Unternehmen startet, skaliert und die Konkurrenz hinter sich lässt.",
+    // The headline and text beside the 3D scene, one pair per set, in the order of
+    // `scenes` below. The first pair is the one in the server-rendered page.
+    slides: [
+      {
+        title: "Wir bauen die Produkte,\ndie Ihr Geschäft voranbringen",
+        subtitle:
+          "Onlineshops, Buchungsseiten, Apps und Dashboards: Die Bildschirme hier stammen aus unseren echten Projekten. KI-gestützte Automatisierung ist unsere Kernkompetenz, damit Ihr Unternehmen startet und wächst.",
+      },
+      {
+        title: "Wir bauen Ihre Website,\nStück für Stück",
+        subtitle:
+          "Vom ersten Entwurf bis zum Start: Wir gestalten und entwickeln Websites, Onlineshops und individuelle Software, bei der jedes Teil zu Ihrem Unternehmen passt.",
+      },
+      {
+        title: "Wir bauen Roboter\nund KI-Lösungen",
+        subtitle:
+          "Unser Roboter Noah spricht, erkennt Menschen und gestikuliert mit den Händen. Dieses Wissen bringen wir in Ihr Unternehmen: mit KI-Agenten und Automatisierung, die Routinearbeit übernehmen.",
+      },
+    ],
     cta1: "Unsere Leistungen entdecken",
     cta2: "Kontakt",
     scrollHint: "Zum Erkunden scrollen",

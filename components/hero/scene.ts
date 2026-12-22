@@ -457,8 +457,6 @@ type SceneSet = {
   /** Seconds of entrance played: 0 = nothing there yet, `span` = everything in place. */
   t: number
   span: number
-  /** Seconds the finished set stays before the carousel moves on. */
-  hold: number
   /** While this set is shown: strength of the ambient light, the sun, the blue lamp and the room's reflections. */
   light: [number, number, number, number]
   /** How far back the camera stands for this set; worked out in `resize`. */
@@ -647,7 +645,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     hit: links.map((l) => l.card.face),
     t: 0,
     span: CHIP_IN + FLIGHT + (links.length - 1) * STAGGER,
-    hold: 7,
     light: [1.4, 2.2, 30, 0.15],
     dist: 20,
     update: (time, dt) => {
@@ -734,7 +731,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     hit: pieces.map((p) => p.card.face),
     t: 0,
     span: BUILD.end,
-    hold: 5,
     light: [1.4, 2.2, 30, 0.15],
     dist: 20,
     update: (time, dt) => {
@@ -934,7 +930,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     hit: [skull, visor, body],
     t: 0,
     span: 2.8,
-    hold: 9,
     light: [0.3, 0.75, 0, 0.95],
     dist: 20,
     update: (time, dt) => {
@@ -1021,13 +1016,10 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
   let active = 0
   // The set asked for while the active one is still playing its way out.
   let pending: number | null = null
-  let held = 0
-  let pointerInside = false
   // Set when the device turned out too slow: the loop is off for good.
   let still = false
   const show = (index: number) => {
     const next = ((index % sets.length) + sets.length) % sets.length
-    held = 0
     if (next === (pending ?? active)) return
     hovered = null
     opts.onSet(next)
@@ -1072,7 +1064,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     hasPointer = true
     lookX = THREE.MathUtils.clamp((e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2), -1, 1)
     lookY = THREE.MathUtils.clamp((e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2), -1, 1)
-    pointerInside = inside(e, rect)
     hovered = pick(e)
     canvas.style.cursor = hovered ? "pointer" : ""
   }
@@ -1098,10 +1089,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     const current = sets[active]
     if (pending === null) {
       current.t = Math.min(current.span, current.t + dt)
-      if (current.t >= current.span && !pointerInside && !still) {
-        held += dt
-        if (held > current.hold) show(active + 1)
-      }
     } else {
       current.t = Math.max(0, current.t - (dt * current.span) / 0.7)
       if (current.t <= 0) {
@@ -1219,7 +1206,6 @@ export async function createHeroScene(container: HTMLElement, opts: HeroSceneOpt
     opts.onError()
   }
   const onLeave = () => {
-    pointerInside = false
     hovered = null
   }
   document.addEventListener("visibilitychange", sync)

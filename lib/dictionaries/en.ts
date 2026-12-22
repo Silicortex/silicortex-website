@@ -36,9 +36,25 @@ const en = {
   },
   hero: {
     badge: "Full-Service Digital Agency",
-    title: "We Build the Products\nThat Power Your Business",
-    subtitle:
-      "AI-powered automation is our flagship specialty — backed by full-stack software, e-commerce, and brand identity, so your business can launch, scale, and outpace the competition.",
+    // The headline and text beside the 3D scene, one pair per set, in the order of
+    // `scenes` below. The first pair is the one in the server-rendered page.
+    slides: [
+      {
+        title: "We Build the Products\nThat Power Your Business",
+        subtitle:
+          "Online stores, booking sites, apps and dashboards: the screens you see here come from our real projects. AI-powered automation is our flagship specialty, so your business can launch and scale.",
+      },
+      {
+        title: "We Build Your Website,\nPiece by Piece",
+        subtitle:
+          "From the first draft to the moment it goes live: we design and build websites, online stores and custom software, with every part made to fit your business.",
+      },
+      {
+        title: "We Build Robots\nand AI Solutions",
+        subtitle:
+          "Our robot Noah talks, recognises people and gestures with its hands. We bring the same know-how to your business, with AI agents and automation that take over repetitive work.",
+      },
+    ],
     cta1: "Explore Our Services",
     cta2: "Contact Us",
     scrollHint: "Scroll to explore",

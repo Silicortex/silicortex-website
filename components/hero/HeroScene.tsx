@@ -52,13 +52,24 @@ const EDGE_FADE = "radial-gradient(ellipse 78% 78% at 50% 50%, #000 86%, transpa
 // Where a click on each set leads: the projects, the services, the projects (the robot is one).
 const SET_PATHS = ["/work", "/services", "/work"]
 
-export function HeroScene({ className = "" }: { className?: string }) {
+// Seconds each set is shown before the carousel moves on by itself. The website
+// needs 5 of its seconds to build, and the text beside it wants to be read.
+const SHOW_FOR = [9, 10, 9]
+// A visitor playing with the scene isn't interrupted: it waits until the pointer
+// has been quiet for this long. A mouse that just rests on it doesn't stop it.
+const QUIET_FOR = 2.5
+
+/** `activeSet` lives in the hero, whose headline and text change with the scene. */
+export function HeroScene({ activeSet, setActiveSet, className = "" }: {
+  activeSet: number
+  setActiveSet: (set: number) => void
+  className?: string
+}) {
   const holder = useRef<HTMLDivElement>(null)
   const handle = useRef<HeroSceneHandle | null>(null)
   const still = useRef<HTMLCanvasElement>(null)
   const [mode, setMode] = useState<Mode>("none")
   const [imageReady, setImageReady] = useState(false)
-  const [activeSet, setActiveSet] = useState(0)
   const { resolvedTheme } = useTheme()
   const { dict, lang } = useLang()
   const router = useRouter()
@@ -78,7 +89,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
   // `touch-action: pan-y` the browser scrolls and cancels the pointer.
   const drag = useRef<{ id: number; x: number; y: number } | null>(null)
   const swiped = useRef(false)
+  const lastTouched = useRef(-Infinity)
   const onPointerDown = (e: ReactPointerEvent) => {
+    lastTouched.current = performance.now()
     if (e.pointerType === "mouse" && e.button !== 0) return
     swiped.current = false
     drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY }
@@ -142,7 +155,34 @@ export function HeroScene({ className = "" }: { className?: string }) {
       handle.current?.dispose()
       handle.current = null
     }
-  }, [router, lang])
+  }, [router, lang, setActiveSet])
+
+  // Moving on by itself, in both modes. The count starts afresh with every set,
+  // however it was reached, and only runs while the scene can be seen. Visitors
+  // who asked for reduced motion switch by hand only.
+  useEffect(() => {
+    const el = holder.current
+    if (mode === "none" || !el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const STEP = 0.25
+    let seen = 0
+    let onScreen = true
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+    })
+    observer.observe(el)
+    const timer = window.setInterval(() => {
+      if (!onScreen || document.hidden) return
+      seen += STEP
+      if (seen < SHOW_FOR[activeSet] || performance.now() - lastTouched.current < QUIET_FOR * 1000) return
+      const next = (activeSet + 1) % SHOW_FOR.length
+      if (handle.current) handle.current.show(next)
+      else setActiveSet(next)
+    }, STEP * 1000)
+    return () => {
+      window.clearInterval(timer)
+      observer.disconnect()
+    }
+  }, [mode, activeSet, setActiveSet])
 
   useEffect(() => {
     handle.current?.setDark(resolvedTheme === "dark")
@@ -221,6 +261,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
         // current size the build splits it in two (first paint 1.5 s → 1.8 s).
         style={{ touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
+        onPointerMove={() => (lastTouched.current = performance.now())}
         onPointerUp={onPointerEnd}
         onPointerLeave={onPointerEnd}
         onPointerCancel={() => (drag.current = null)}
