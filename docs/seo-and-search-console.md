@@ -188,3 +188,7 @@ plus a 404 and other indexing messages.
   de/en/ar. Six of them were "URL ist Google nicht bekannt" with no sitemap shown (`/ar/contact`,
   `/ar/network`, `/ar/work/sales-dashboard`, `/en/impressum`, `/en/datenschutz`, `/ar/datenschutz`);
   the live sitemap does list all six (checked the same day).
+- **First link from another own website:** the footer of vibecenter.de (home, /preise and the five
+  industry pages) now links "Silicortex" to `https://www.silicortex.de` (no nofollow), live since
+  2026-12-22 (vibe-center-app `e660b1b4`). The owner: Vibe Center is their own website, schubwerk
+  only provides the server.
