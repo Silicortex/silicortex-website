@@ -104,8 +104,9 @@ to the log at the bottom whenever something changes.
 - [x] Bing Webmaster Tools set up (2026-12-07, imported from Google Search Console).
 - [x] Bing: all 24 pages submitted under URL Submission (2026-12-07).
 - [x] Bing: both sitemaps listed and read without errors (www 24, bayt 21; 2026-12-07).
-- [ ] **Bayt (in the Bayt project, not this repo):** add canonical tags to its pages, and
-      `<lastmod>` dates to its sitemap.
+- [ ] **Bayt:** canonical tags, hreflang per page and a sitemap without forwarded addresses are
+      built and pushed in bayt-launcher (2026-12-22) but NOT live: the upload also publishes
+      new pictures, which need the owner's word. `<lastmod>` is not done (optional).
 - [x] Organization structured data (JSON-LD) on the home page, and link previews
       (Open Graph + X card, image `public/og-image.png`) on every page (2026-12-21).
 - [x] GitHub organization github.com/Silicortex added to the Organization's `sameAs`
@@ -176,3 +177,10 @@ plus a 404 and other indexing messages.
   überschritten" (10 a day including `/en`). Already indexed before: `/de`, `/de/contact`,
   `/en/work`, `/en/network`. Search Console is under the Google account at `/u/8/` in the
   owner's browser; it first opened another account.
+
+### 2026-12-22
+- All 24 pages checked live: 200, correct canonical, preview image. No new Search Console email.
+- **Bayt:** 21 of its 25 sitemap addresses were 308 redirects (".html") and every inner page's
+  hreflang named the start pages. Probably part of why so many addresses are "Gefunden – zurzeit
+  nicht indexiert" (not proven). Fixed in code, upload pending. After it: check Bayt's sitemap in
+  Search Console; Google rereads it by itself.
